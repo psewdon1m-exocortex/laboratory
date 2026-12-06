@@ -479,6 +479,6 @@ on the operator PC, and durable status/progress for Laboratory releases.
 Shared Updater, Neptune, Gryphon and Wyvern release operations use
 `sudo updater tui` on the host. No update ZIP is retained on the application host.
 
-Release builds pin the published Updater 0.6.0 installer by the SHA-256 in
-`.release/updater.sha256` and verify it before extraction. This digest was
-verified against the production-signed Updater manifest and existing trust key.
+Release builds pin the published Servitor 0.6.19 compatibility installer by the
+SHA-256 in `.release/updater.sha256`. Before extraction they verify the
+installer against its signed legacy manifest and existing host trust key.
