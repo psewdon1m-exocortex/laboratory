@@ -3,7 +3,7 @@
 This document specializes [Part 05 — CI, releases and local updates](https://github.com/psewdon1m-exocortex/general/blob/main/PART_05_CI_RELEASES_AND_LOCAL_UPDATES.md); that central contract remains authoritative.
 
 Historical audit baseline: Laboratory was audited against
-`psewdon1m-exocortex/updater` tag `updater-v0.2.1` and commit
+`psewdon1m-exocortex/servitor` tag `updater-v0.2.1` and commit
 `b302022bf2b45a1e14d0e35b9c1a64d0127d6f58`. This evidence is non-normative
 for deployment; the current coordinated profile requires Updater 0.4.6 or
 newer and must be revalidated against that version before release.
