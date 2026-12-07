@@ -24,15 +24,15 @@ on one host remain shared between its registered heads.
 No pre-update ZIP is retained on the application host. A downloaded archive is
 bound to service, head, exact version, request ID, SHA-256, size and expiry
 (15 minutes) by HMAC with the local head control token. This token never enters
-the browser. Updater independently verifies the receipt, signed release, digests,
+the browser. Servitor independently verifies the receipt, signed release, digests,
 minimum version and actual running version. Downgrade and reinstall are rejected.
 
 During an update, only RAM holds the ZIP for automatic rollback. When a restore
-tool needs a path, Updater uses verified tmpfs and removes the temporary file.
+tool needs a path, Servitor uses verified tmpfs and removes the temporary file.
 After daemon/host restart, use Rollback and upload the original saved ZIP; its
 checksum must match the job. Without that operator copy, automatic recovery after
 restart is unavailable. Keep the ZIP until the release is accepted. The other
-permitted durable backup destination is Saturn through Neptune automatic backup.
+permitted durable backup destination is Saturn through Servitor Backup.
 Job/deployment metadata is retained, not ZIP contents or copied .env secrets.
 
 ## First transition from protocol 1
@@ -42,20 +42,20 @@ that pinned bundle. Existing release tags and trust anchors stay immutable.
 
 1. Download the old head's normal full ZIP to the operator PC and confirm it is
    saved. Keep this original copy until the new release is accepted.
-2. On the host run `sudo updater update --head <registered-head-id>`. This uses
-   the existing trust pin, verifies the signed Updater release and preserves the
+2. On the host run `sudo servitor update --head <registered-head-id>`. This uses
+   the existing trust pin, verifies the signed Servitor release and preserves the
    registry, environment and installed helper state.
 3. Stream the saved ZIP from the operator PC to the root migration command, for
    example (replace the host, head and exact published version):
 
-   `ssh root@host 'updater migrate-head --head chronos --version 0.2.0 --saved-backup-stdin --confirm-saved' < chronos-backup.zip`
+   `ssh root@host 'servitor migrate-head --head chronos --version 0.2.0 --saved-backup-stdin --confirm-saved' < chronos-backup.zip`
 
    The command requires root and explicit saved-copy confirmation. It reads at
    most 128 MiB in memory, binds the original bytes to the head and exact release,
    and submits the normal authenticated protocol-2 request through the local
    Unix socket. The daemon verifies the receipt, release signature and image
    digest and performs its standard update/rollback. It prints a job ID;
-   `sudo updater jobs` reports progress. A successful submission is not a
+   `sudo servitor jobs` reports progress. A successful submission is not a
    completed upgrade. No ZIP is written to the host filesystem by this command.
 4. Check the completed job and actual service health/version. Open Updates in the
    new UI. Subsequent updates use that UI and its mandatory saved-copy step.

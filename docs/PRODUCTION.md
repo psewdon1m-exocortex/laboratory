@@ -6,7 +6,9 @@ Laboratory is deployed as one non-root container behind the single server-manage
 
 ## First installation
 
-> The next release contains this standalone pipeline. Publish the tested Updater 0.4.6 first, then the qualified Laboratory 0.1.3 assets. Earlier published bootstraps do not contain these changes. See [DEPLOYMENT.md](../DEPLOYMENT.md) for the complete scoped Register checklist and activation evidence.
+Confirm the exact signed Servitor and Wyvern inputs for the selected release.
+See [the deployment runbook](../DEPLOYMENT.md) for Register bindings and
+acceptance evidence.
 
 Use a tagged release, never `main`:
 
@@ -20,7 +22,7 @@ sudo laboratory-install status
 curl -fsS http://127.0.0.1:18380/api/health
 ```
 
-Release CI keeps Laboratory's private signing key only in GitHub Secrets and embeds only the derived public counterpart in this versioned bootstrap. Bootstrap creates `/etc/exocortex/release-trust/laboratory.pem`, verifies the signed manifest before trusting its artifact URL or digest, verifies the bundle SHA-256, rejects unsafe archive paths and stages Laboratory's separate mode-`0600` environment file. It fails on an existing mismatching trust key and uses no `scp`, manual release-key fingerprint or separately downloaded public key. The operator changes only the `OPERATOR INPUT` values and every `CHANGE_ME` placeholder. `install.sh` requires Docker Compose v2, Exocortex Updater 0.4.6 or newer, an immutable `LABORATORY_IMAGE=...@sha256:...` reference, and a live updater Unix socket. It validates Compose before mutation, registers the `laboratory` head, starts the service and waits for health.
+Release CI keeps Laboratory's private signing key only in GitHub Secrets and embeds only the derived public counterpart in this versioned bootstrap. Bootstrap creates `/etc/exocortex/release-trust/laboratory.pem`, verifies the signed manifest before trusting its artifact URL or digest, verifies the bundle SHA-256, rejects unsafe archive paths and stages Laboratory's separate mode-`0600` environment file. It fails on an existing mismatching trust key and uses no `scp`, manual release-key fingerprint or separately downloaded public key. The operator changes only the `OPERATOR INPUT` values and every `CHANGE_ME` placeholder. `install.sh` requires Docker Compose v2, the minimum Servitor version specified by its signed manifest, an immutable `LABORATORY_IMAGE=...@sha256:...` reference, and a live Servitor Unix socket. It validates Compose before mutation, registers the `laboratory` head, starts the service and waits for health.
 
 Server-managed Nginx must route the public SNI to `127.0.0.1:18380` and terminate TLS. The `/private` login is reachable from every client IP; there is no `OPERATOR_CIDR`, VPN prerequisite or source-IP allow-list. Access Key validation and the bounded application session protect all private routes. Kernel Register must contain `repositories.laboratory.url`, `repositories.laboratory.content.url`, `repositories.laboratory.content.branch`, and all required bindings in the head-owned [deployment profile](../services/api/src/deployment-profile.json), including the matching SNI/port fields.
 
