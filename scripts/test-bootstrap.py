@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix="head-bootstrap-test-") as directory:
                 "IMAGE_REFERENCE": "ghcr.io/psewdon1m-exocortex/" + service,
                 "IMAGE_DIGEST": "sha256:" + "a" * 64,
                 "UPDATER_BUNDLE_DIR": str(helper),
-                "UPDATER_BUNDLE_VERSION": (root / ".release/updater.version").read_text().strip(),
+                "UPDATER_BUNDLE_VERSION": (root / ".release/servitor.version").read_text().strip(),
                 "HOST_HELPER_BUNDLE_DIR": str(work / "helpers")})
     run(["bash", "scripts/build-release.sh", version, str(output)], env=env)
     manifest = output / (service + "-release.json")

@@ -12,7 +12,7 @@ image_digest="${IMAGE_DIGEST:?IMAGE_DIGEST is required}"
 updater_dir="${UPDATER_BUNDLE_DIR:?UPDATER_BUNDLE_DIR is required}"
 wyvern_dir="${WYVERN_BUNDLE_DIR:?WYVERN_BUNDLE_DIR with signed manifest is required}"
 updater_version="${UPDATER_BUNDLE_VERSION:?UPDATER_BUNDLE_VERSION is required}"
-pinned_updater_version="$(tr -d '[:space:]' < "$root/.release/updater.version")"
+pinned_updater_version="$(tr -d '[:space:]' < "$root/.release/servitor.version")"
 
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || exit 2
 [[ "$image_digest" =~ ^sha256:[a-f0-9]{64}$ ]] || exit 3

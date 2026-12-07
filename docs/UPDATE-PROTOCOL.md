@@ -1,8 +1,6 @@
 # Update protocol 2 — release preparation
 
-This checkout requires the signed **Updater 0.6.0** package. Verify that
-dependency before building service releases; the bundle pin and minimum updater
-version must agree.
+Read the exact Servitor tag, version and SHA-256 pins in the repository's release inputs. The signed dependency and the minimum supported host version are checked independently.
 
 ## Operator flow
 
@@ -14,8 +12,8 @@ explicitly confirms that the browser download is saved. A failed or cancelled
 save never starts installation. The ZIP limit is 128 MiB; an oversized export
 fails before any release mutation.
 
-Updater, Neptune, Gryphon and Wyvern have separate host release operations in
-`sudo updater tui`; Laboratory's Updates panel does not check or install them.
+Servitor, Gryphon and Wyvern have separate host release operations in
+`sudo servitor tui`; Laboratory's Updates panel does not check or install them.
 The panel tracks durable jobs, actual state/error, and indeterminate progress when
 no measured total is available. Reload/restart reconnects by job/request ID and
 server job history. Completion triggers a fresh version check. Helpers installed
@@ -39,7 +37,7 @@ Job/deployment metadata is retained, not ZIP contents or copied .env secrets.
 
 ## First transition from protocol 1
 
-Publish and verify signed Updater 0.6.0 first; build the new head release with
+Publish and verify the pinned signed Servitor release first; build the new head release with
 that pinned bundle. Existing release tags and trust anchors stay immutable.
 
 1. Download the old head's normal full ZIP to the operator PC and confirm it is

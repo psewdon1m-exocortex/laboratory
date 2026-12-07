@@ -1,6 +1,6 @@
 # Deploying laboratory
 
-This document retains the historical laboratory-v0.1.3 deployment sequence below; do not deploy the current integration using that old tag. The current release pins the published Updater 0.6.0 installer and Wyvern 0.0.3 manifest, after verifying the compatible Kernel/Volt publication support. `.release/updater.version` and `.release/updater.sha256` identify the same real signed Updater artifact. Source changes alone are not published releases.
+This document retains the historical laboratory-v0.1.3 deployment sequence below; do not deploy the current integration using that old tag. The current release pins the published Servitor installer and Wyvern manifest, after verifying compatible Kernel and Volt publication support. `.release/servitor.version` and `.release/servitor.sha256` identify the same real signed Updater artifact. Source changes alone are not published releases.
 
 The new installer ensures/reuses Wyvern before starting the consumer. Configure its Adapter in `sudo updater tui`, grant Laboratory access, and select `derivatives` in Settings → Wyvern. Application installation can succeed while LLM configuration is still incomplete. Start production only after the exact immutable tag, anonymous assets, signature, Part 12 report and live-provider check pass. See [Wyvern operations](https://github.com/psewdon1m-exocortex/wyvern/blob/main/docs/operations.md).
 

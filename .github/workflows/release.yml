@@ -67,7 +67,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          updater_version="$(tr -d '[:space:]' < .release/updater.version)"
+          updater_version="$(tr -d '[:space:]' < .release/servitor.version)"
           mkdir -p .release-inputs
           servitor_tag="$(tr -d '[:space:]' < .release/servitor.tag)"
           [[ "$servitor_tag" == "servitor-v$updater_version" || "$servitor_tag" == "updater-v$updater_version" ]]
@@ -79,7 +79,7 @@ jobs:
           python3 scripts/verify-release-manifest.py .release-inputs/updater-release.json .release-inputs/updater-release.json.sig.json .release/updater-public-key.pem
           python3 scripts/verify-updater-bundle.py .release-inputs "$updater_version"
           (cd .release-inputs && sha256sum -c "updater-${updater_version}-install.tar.gz.sha256")
-          printf '%s  %s\n' "$(tr -d '[:space:]' < .release/updater.sha256)" "updater-${updater_version}-install.tar.gz" > .release-inputs/updater-pinned.sha256
+          printf '%s  %s\n' "$(tr -d '[:space:]' < .release/servitor.sha256)" "updater-${updater_version}-install.tar.gz" > .release-inputs/updater-pinned.sha256
           (cd .release-inputs && sha256sum -c updater-pinned.sha256)
           tar -xzf ".release-inputs/updater-${updater_version}-install.tar.gz" -C .release-inputs
           bash scripts/fetch-host-helpers.sh neptune
@@ -133,7 +133,7 @@ jobs:
 
       - name: Qualify all pre-signing checks before granting signing access
         run: |
-          python3 scripts/known-problems-gate.py --record helper-contract --command python3 scripts/verify-updater-bundle.py .release-inputs "$(cat .release/updater.version)"
+          python3 scripts/known-problems-gate.py --record helper-contract --command python3 scripts/verify-updater-bundle.py .release-inputs "$(cat .release/servitor.version)"
           python3 scripts/known-problems-gate.py --phase pre-signing
       - name: Preserve unsigned candidate inputs and qualification
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -177,7 +177,7 @@ jobs:
           IMAGE_REFERENCE: ${{ needs.prepare.outputs.image }}
           IMAGE_DIGEST: ${{ needs.prepare.outputs.digest }}
         run: |
-          updater_version="$(tr -d '[:space:]' < .release/updater.version)"
+          updater_version="$(tr -d '[:space:]' < .release/servitor.version)"
           UPDATER_BUNDLE_DIR="$PWD/.release-inputs/updater" \
           WYVERN_BUNDLE_DIR="$PWD/.release-inputs/wyvern" \
           UPDATER_BUNDLE_VERSION="$updater_version" \
@@ -224,7 +224,7 @@ jobs:
       - name: Enable final service-qualified discovery
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest=false
+        run: gh release edit "$GITHUB_REF_NAME" --prerelease=false --latest=true
       - name: Preserve gate diagnostics
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

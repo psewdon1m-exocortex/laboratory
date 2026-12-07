@@ -33,7 +33,7 @@ failed, unknown or unsupported `N/A` evidence blocks publication. The workflow e
 ## Backup status
 
 Laboratory logical backup and restore follow
-[Part 03](https://github.com/psewdon1m-exocortex/general/blob/main/PART_03_BACKUP_AND_RECOVERY.md). The operator authorized the additive Laboratory + Neptune profile on 2026-09-14. Its own deployment profile validates the bindings without changing Kernel's six-service seed. Initialize Neptune from `/private` with a Saturn setup code. Laboratory Settings owns its automatic backup switch and hourly interval; Saturn → Synchronization manages enrollment, quotas and observation. The service has no manual remote-run action. Neptune release operations use `sudo updater tui`.
+[Part 03](https://github.com/psewdon1m-exocortex/general/blob/main/PART_03_BACKUP_AND_RECOVERY.md). The operator authorized the additive Laboratory + Neptune profile on 2026-09-14. Its own deployment profile validates the bindings without changing Kernel's six-service seed. Initialize Neptune from `/private` with a Saturn setup code. Laboratory Settings owns its automatic backup switch and hourly interval; Saturn → Synchronization manages enrollment, quotas and observation. The service has no manual remote-run action. Neptune release operations use `sudo servitor tui`.
 
 Laboratory is the English-only publication module of Exocortex. It keeps the
 photographic, grain-driven visual language of `simple_site` while providing:
@@ -306,7 +306,7 @@ LABORATORY_AI_PIPELINE_ENABLED=1
 ```
 
 Configure the model, capability set and output-token limit in a shared Wyvern
-Adapter through `sudo updater tui`. Grant the Laboratory client access, then
+Adapter through `sudo servitor tui`. Grant the Laboratory client access, then
 connect and select its `derivatives` binding in the separate Wyvern Settings
 card. The profile needs text, structured_output and pdf capabilities.
 Set `LABORATORY_AI_PIPELINE_ENABLED=0` to pause all model work while keeping
@@ -482,9 +482,9 @@ under `docs/`.
 See [Update protocol, saved ZIP and first migration](docs/UPDATE-PROTOCOL.md).
 The UI uses Updater **0.6.0**, an exact selected version, the standard ZIP saved
 on the operator PC, and durable status/progress for Laboratory releases.
-Shared Updater, Neptune, Gryphon and Wyvern release operations use
-`sudo updater tui` on the host. No update ZIP is retained on the application host.
+Shared Servitor, Gryphon and Wyvern release operations use
+`sudo servitor tui` on the host. No update ZIP is retained on the application host.
 
-Release builds pin the published Servitor 0.6.19 compatibility installer by the
-SHA-256 in `.release/updater.sha256`. Before extraction they verify the
+Release builds pin the published Servitor compatibility installer by the
+SHA-256 in `.release/servitor.sha256`. Before extraction they verify the
 installer against its signed legacy manifest and existing host trust key.
