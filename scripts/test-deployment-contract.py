@@ -62,7 +62,7 @@ finally:
     subprocess.run(["docker","network","rm",probe],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 assert "release-trust" in (root/("bootstrap.sh" if service=="chronos" else "scripts/bootstrap.sh")).read_text()
 runbook=(root/"DEPLOYMENT.md").read_text()
-for term in ["NOT_RUN","nginx -t","two independent","rollback","overdue","failure domain","GitHub","Neptune",".env","SHA-256","128 MiB"]:
+for term in ["NOT_RUN","nginx -t","two independent","rollback","overdue","failure domain","GitHub","Servitor Backup",".env","SHA-256","128 MiB"]:
     assert term.lower() in runbook.lower(),term
 nginx=(root/"nginx.server.example.conf").read_text()
 for term in ["server_name", "ssl_certificate_key", "client_max_body_size", "proxy_request_buffering off", "proxy_connect_timeout", "proxy_read_timeout", "X-Forwarded-For $remote_addr", "127.0.0.1:"+str(port), "/api/internal/"]:
