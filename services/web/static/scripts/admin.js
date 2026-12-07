@@ -441,7 +441,7 @@ async function loadNeptune() {
     if (availability.state === "linked") { neptuneStatus = availability; renderNeptune(availability); }
     else {
       if (neptuneStatus) renderNeptune(neptuneStatus);
-      neptuneResult.textContent = availability.error || (availability.state === "unlinking" ? "The backup worker is draining accepted transfers. Retry unlink if the previous job failed." : availability.state === "authorization_failed" ? "Authorization failed." : availability.state === "unlinked" ? "The project is not enrolled." : "Neptune is unavailable. Last verified state is retained.");
+      neptuneResult.textContent = availability.error || (availability.state === "unlinking" ? "The backup worker is draining accepted transfers. Retry unlink if the previous job failed." : availability.state === "authorization_failed" ? "Authorization failed." : availability.state === "unlinked" ? "The project is not enrolled." : "The backup worker is unavailable. Last verified state is retained.");
     }
   } catch (error) {
     neptuneStatusRow.dataset.state = "unavailable";

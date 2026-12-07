@@ -49,7 +49,7 @@ export function mountWyvernConnection(root, options) {
       const error = node("p", message.replaceAll("_", " "), "exo-agent-error exo-wyvern-error");
       error.setAttribute("role", "alert"); group.append(error);
     }
-    if (status?.link_configured === false) group.append(node("p", "Install and link Wyvern with sudo updater tui on the host.", "exo-wyvern-guidance"));
+    if (status?.link_configured === false) group.append(node("p", "Install and link Wyvern with sudo servitor tui on the host.", "exo-wyvern-guidance"));
     const selected = functions().filter(([name]) => bound(binding(name)));
     const names = [...new Set(selected.map(([name]) => adapterName(binding(name))))];
     const summary = names.length ? names.join(", ") : "none";
@@ -139,9 +139,9 @@ export function mountWyvernConnection(root, options) {
     function drawChoices() {
       list.replaceChildren(); details.replaceChildren();
       const choices = current ? permittedChoices(current) : [];
-      if (!status?.reachable) list.append(node("p", "Wyvern is unavailable. The last known selection remains saved. Install or repair it with sudo updater tui."));
-      else if (!current) list.append(node("p", "No service functions are available. Link this client with sudo updater tui."));
-      else if (!choices.length) list.append(node("p", "No permitted Adapters are available. Configure an Adapter for this client with sudo updater tui."));
+      if (!status?.reachable) list.append(node("p", "Wyvern is unavailable. The last known selection remains saved. Install or repair it with sudo servitor tui."));
+      else if (!current) list.append(node("p", "No service functions are available. Link this client with sudo servitor tui."));
+      else if (!choices.length) list.append(node("p", "No permitted Adapters are available. Configure an Adapter for this client with sudo servitor tui."));
       for (const choice of choices) {
         const active = binding(current);
         const selected = active?.adapter_id === choice.adapter.adapter_id && active?.profile === choice.profile;
