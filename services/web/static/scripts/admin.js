@@ -437,11 +437,11 @@ async function loadNeptune() {
     neptuneLink.disabled = availability.state === "unavailable" && availability.linked !== false;
     neptuneUnlink.hidden = !linked;
     neptuneUnlink.disabled = !["linked", "unlinking"].includes(availability.state);
-    neptuneUnlink.textContent = availability.state === "unlinking" ? "Retry Neptune unlink" : "Unlink Neptune agent";
+    neptuneUnlink.textContent = availability.state === "unlinking" ? "Retry backup disconnection" : "Disconnect backup worker";
     if (availability.state === "linked") { neptuneStatus = availability; renderNeptune(availability); }
     else {
       if (neptuneStatus) renderNeptune(neptuneStatus);
-      neptuneResult.textContent = availability.error || (availability.state === "unlinking" ? "Neptune is draining accepted transfers. Retry unlink if the previous job failed." : availability.state === "authorization_failed" ? "Authorization failed." : availability.state === "unlinked" ? "The project is not enrolled." : "Neptune is unavailable. Last verified state is retained.");
+      neptuneResult.textContent = availability.error || (availability.state === "unlinking" ? "The backup worker is draining accepted transfers. Retry unlink if the previous job failed." : availability.state === "authorization_failed" ? "Authorization failed." : availability.state === "unlinked" ? "The project is not enrolled." : "Neptune is unavailable. Last verified state is retained.");
     }
   } catch (error) {
     neptuneStatusRow.dataset.state = "unavailable";
@@ -742,8 +742,8 @@ async function waitJob(started, output) {
 }
 function initializeNeptune() {
   return openAgentInitialization({
-    component: "Neptune", service: "laboratory", theme: "laboratory",
-    description: "Initialize this service connection through the local Updater. An existing shared agent is reused.",
+    component: "Servitor Backup", service: "laboratory", theme: "laboratory",
+    description: "Initialize this service connection through the local Servitor service. An existing shared agent is reused.",
     codeLabel: "One-time setup code", profile: "Required pipeline: recovery ZIP archive.",
     initialize: input => mutation("/api/neptune/initialize", { method: "POST", body: JSON.stringify(input) }),
     observe: id => api("/api/updates/jobs/" + encodeURIComponent(id || "")),
@@ -762,15 +762,15 @@ function initializeNeptune() {
 }
 document.querySelector("[data-neptune-initialize]").addEventListener("click", initializeNeptune);
 neptuneUnlink.addEventListener("click", async () => {
-  if (!await confirmAction({ title: "Unlink Neptune agent", confirmLabel: "Unlink agent", danger: true,
-    message: "Automatic Laboratory backups will stop. Saved archives remain in Saturn. Other services and the shared Neptune agent stay connected. A new setup code will be needed to link Laboratory again." })) return;
+  if (!await confirmAction({ title: "Disconnect backup worker", confirmLabel: "Unlink agent", danger: true,
+    message: "Automatic Laboratory backups will stop. Saved archives remain in Saturn. Other services and the shared backup worker stay connected. A new setup code will be needed to link Laboratory again." })) return;
   neptuneUnlink.disabled = true;
   neptuneResult.textContent = "Stopping new backups and waiting for accepted transfers…";
   try {
     const started = await mutation("/api/neptune/unlink", { method: "POST", body: "{}" });
     await waitJob(started, neptuneResult);
     await loadNeptune();
-    showToast("Laboratory unlinked from Neptune. Automatic backups are off.");
+    showToast("Laboratory disconnected from the backup worker. Automatic backups are off.");
   } catch (error) { neptuneResult.textContent = error.message; showToast(error.message); }
   finally { if (!neptuneUnlink.hidden) neptuneUnlink.disabled = false; }
 });

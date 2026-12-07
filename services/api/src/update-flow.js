@@ -12,8 +12,8 @@ export function mountUpdateFlow(app, { prefix, service, helpers = [], authorize,
   const wrap = action => async (req, res, next) => { try { await action(req, res); } catch (error) { next(error); } };
   const id = value => { if (!/^[A-Za-z0-9-]{1,128}$/.test(value)) throw fail("Invalid update job"); return value; };
   const check = async component => {
-    if (component === "updater") throw Object.assign(new Error("Check Updater releases with sudo updater tui on the host"), { status: 403 });
-    if (component === "neptune") throw Object.assign(new Error("Check Neptune releases with sudo updater tui on the host"), { status: 403 });
+    if (component === "updater") throw Object.assign(new Error("Check Servitor releases with sudo servitor tui on the host"), { status: 403 });
+    if (component === "neptune") throw Object.assign(new Error("Check backup worker releases with sudo servitor tui on the host"), { status: 403 });
     if (![service, ...helpers].includes(component)) throw fail("This service does not use the requested component");
     const health = await client.status();
     if (health.update_protocol !== 2) throw Object.assign(new Error("Updater 0.5.0 or later is required for the saved-copy update protocol"), { status: 426 });
@@ -37,8 +37,8 @@ export function mountUpdateFlow(app, { prefix, service, helpers = [], authorize,
   })));
   router.post("/install/:component", ...mutation, express.raw({ type: "application/octet-stream", limit: "128mb" }), wrap(async (req, res) => {
     const component = req.params.component;
-    if (component === "updater") throw Object.assign(new Error("Update Updater with sudo updater tui on the host"), { status: 403 });
-    if (component === "neptune") throw Object.assign(new Error("Update Neptune with sudo updater tui on the host"), { status: 403 });
+    if (component === "updater") throw Object.assign(new Error("Update Servitor with sudo servitor tui on the host"), { status: 403 });
+    if (component === "neptune") throw Object.assign(new Error("Update the backup worker with sudo servitor tui on the host"), { status: 403 });
     let job;
     if (component === service) {
       if (req.get("X-Update-Saved") !== "1" || !Buffer.isBuffer(req.body)) throw fail("Save the standard ZIP on your computer before installing");

@@ -540,7 +540,7 @@ export async function createLaboratoryApp(overrides = {}) {
   app.get("/api/admin/documentation", auth.requireAdmin, (_req, res) => res.json({ sections: [
     { title: "Security", body: "Sign in with the Access Key. Rotation revokes other sessions. Kernel tokens are write-only and validated before replacement." },
     { title: "Recovery", body: "ZIP archives include content, settings, revisions, queues, the Access Key verifier and non-secret Wyvern binding choices. Restore replaces application state and signs out all sessions. Target machine enrollment remains in place. Restored Wyvern choices await matching bindings or explicit selection in Settings; restore never changes the shared gateway." },
-    { title: "Connections", body: "Kernel resolves current service origins. Wyvern holds provider credentials and executes requests through the selected Adapter. Initialize Neptune with a setup code from Saturn. Configure automatic backups in Laboratory Settings; Saturn stores the schedule." },
+    { title: "Connections", body: "Kernel resolves current service origins. Wyvern holds provider credentials and executes requests through the selected Adapter. Connect the backup worker with a setup code from Saturn. Configure automatic backups in Laboratory Settings; Saturn stores the schedule." },
     { title: "Updates", body: "Updater checks scoped signed releases, makes a recovery archive and verifies health after replacement. Monitor the job until it reaches a terminal state." },
     { title: "Part 12: deployment checks", body: "Check core readiness, enrollment, last seen and last successful backup separately. Unknown or stale does not mean zero. After a change verify public DNS/TLS, authenticated integrations and a downloaded-backup restore. Keep the job ID and redacted logs when investigating a failure; never include access keys or tokens." }
   ] }));
@@ -552,7 +552,7 @@ export async function createLaboratoryApp(overrides = {}) {
 
   app.get("/api/admin/wyvern", auth.requireAdmin, async (_req, res) => res.json(await derivedContent.gateway.status()));
   app.get("/api/admin/wyvern/management", auth.requireAdmin, async (_req, res) => {
-    return res.status(403).json({ error: "Manage Wyvern Adapters with sudo updater tui on the host." });
+    return res.status(403).json({ error: "Manage Wyvern Adapters with sudo servitor tui on the host." });
   });
   app.post("/api/admin/wyvern/bindings", auth.requireMutation, async (req, res, next) => {
     try {
@@ -563,7 +563,7 @@ export async function createLaboratoryApp(overrides = {}) {
     } catch (error) { next(error); }
   });
   app.post("/api/admin/wyvern/connect", auth.requireMutation, (_req, res) =>
-    res.status(403).json({ error: "Install and link Wyvern with sudo updater tui on the host." }));
+    res.status(403).json({ error: "Install and link Wyvern with sudo servitor tui on the host." }));
   app.get("/api/admin/ai", auth.requireAdmin, async (_req, res) => {
     await derivedContent.gateway.status();
     res.json(derivedContent.settings());
@@ -744,18 +744,18 @@ export async function createLaboratoryApp(overrides = {}) {
     } catch (error) { next(error); }
   });
   app.post("/api/updates/agent/install", auth.requireMutation, async (_req, res, next) => {
-    res.status(403).json({ error: "Update Updater with sudo updater tui on the host" });
+    res.status(403).json({ error: "Update Servitor with sudo servitor tui on the host" });
   });
 
   app.post("/api/neptune/update/check", auth.requireMutation, (_req, res) => {
-    res.status(403).json({ error: "Check Neptune releases with sudo updater tui on the host" });
+    res.status(403).json({ error: "Check backup worker releases with sudo servitor tui on the host" });
   });
   app.post("/api/neptune/unlink", auth.requireMutation, async (req, res, next) => {
     try { res.status(202).json(await updater.unlinkNeptune(req.body?.request_id)); }
     catch (error) { next(error); }
   });
   app.post("/api/neptune/update/install", auth.requireMutation, (_req, res) => {
-    res.status(403).json({ error: "Update Neptune with sudo updater tui on the host" });
+    res.status(403).json({ error: "Update the backup worker with sudo servitor tui on the host" });
   });
 
   app.get("/api/admin/audit", auth.requireAdmin, async (req, res, next) => {
