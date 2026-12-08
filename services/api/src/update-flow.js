@@ -16,7 +16,7 @@ export function mountUpdateFlow(app, { prefix, service, helpers = [], authorize,
     if (component === "neptune") throw Object.assign(new Error("Check backup worker releases with sudo servitor tui on the host"), { status: 403 });
     if (![service, ...helpers].includes(component)) throw fail("This service does not use the requested component");
     const health = await client.status();
-    if (health.update_protocol !== 2) throw Object.assign(new Error("Updater 0.5.0 or later is required for the saved-copy update protocol"), { status: 426 });
+    if (health.update_protocol !== 2) throw Object.assign(new Error("Servitor 0.5.0 or later is required for the saved-copy update protocol"), { status: 426 });
     return client.request("POST", "/v2/check", { head_id: headId, component });
   };
   let creating = false;
@@ -24,7 +24,7 @@ export function mountUpdateFlow(app, { prefix, service, helpers = [], authorize,
   router.post("/backup", ...mutation, backupGuard(wrap(async (req, res) => {
     const version = req.body?.version;
     if (!stable(version)) throw fail("Select a stable release");
-    if (!token()) throw fail("Updater control token is unavailable");
+    if (!token()) throw fail("Servitor control token is unavailable");
     const candidate = await check(service);
     if (!candidate.update_available || candidate.available_version !== version) throw fail("Release changed; check again");
     if (creating) throw Object.assign(new Error("A backup is already being created"), { status: 409 });

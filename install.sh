@@ -153,7 +153,7 @@ install_release() {
     socket_attempt=$((socket_attempt + 1))
     sleep 1
   done
-  [ -S "$socket_dir/updater.sock" ] || fail "updater socket is unavailable at $socket_dir/updater.sock"
+  [ -S "$socket_dir/updater.sock" ] || fail "Servitor socket is unavailable at $socket_dir/updater.sock"
   docker compose --env-file "$env_file" -f "$target/compose.production.yaml" config --quiet
   docker compose --env-file "$env_file" -f "$target/compose.production.yaml" create
   container=$(docker compose --env-file "$env_file" -f "$target/compose.production.yaml" ps -aq laboratory)

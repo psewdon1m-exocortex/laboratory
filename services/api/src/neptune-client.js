@@ -2,10 +2,10 @@ import fs from "node:fs";
 import http from "node:http";
 
 function call(config, method, route, body = null, timeout = 30_000) {
-  if (!config.neptuneControlTokenFile) throw Object.assign(new Error("Neptune control token is not configured"), { status: 503 });
+  if (!config.neptuneControlTokenFile) throw Object.assign(new Error("Servitor Backup control token is not configured"), { status: 503 });
   let token;
   try { token = fs.readFileSync(config.neptuneControlTokenFile, "utf8").trim(); }
-  catch { throw Object.assign(new Error("Neptune control token is unavailable"), { status: 503 }); }
+  catch { throw Object.assign(new Error("Servitor Backup control token is unavailable"), { status: 503 }); }
   const payload = body == null ? null : Buffer.from(JSON.stringify(body));
   return new Promise((resolve, reject) => {
     const request = http.request({
@@ -23,19 +23,19 @@ function call(config, method, route, body = null, timeout = 30_000) {
       response.on("error", reject);
       response.on("data", (chunk) => {
         size += chunk.length;
-        if (size > 1024 * 1024) request.destroy(new Error("Neptune response exceeds 1 MB"));
+        if (size > 1024 * 1024) request.destroy(new Error("Servitor Backup response exceeds 1 MB"));
         else chunks.push(chunk);
       });
       response.on("end", () => {
         let value = {};
         try { value = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"); }
-        catch { reject(Object.assign(new Error("Neptune returned invalid JSON"), { status: 502 })); return; }
+        catch { reject(Object.assign(new Error("Servitor Backup returned invalid JSON"), { status: 502 })); return; }
         if (response.statusCode < 200 || response.statusCode >= 300) {
-          reject(Object.assign(new Error(value.error || `Neptune returned HTTP ${response.statusCode}`), { status: [400, 404, 409, 410, 413, 422, 426, 503].includes(response.statusCode) ? response.statusCode : 502, upstreamStatus: response.statusCode }));
+          reject(Object.assign(new Error(value.error || `Servitor Backup returned HTTP ${response.statusCode}`), { status: [400, 404, 409, 410, 413, 422, 426, 503].includes(response.statusCode) ? response.statusCode : 502, upstreamStatus: response.statusCode }));
         } else resolve(value);
       });
     });
-    request.on("timeout", () => request.destroy(new Error("Neptune request timed out")));
+    request.on("timeout", () => request.destroy(new Error("Servitor Backup request timed out")));
     request.on("error", (error) => reject(Object.assign(new Error(
       ["ENOENT", "ECONNREFUSED", "EACCES"].includes(error.code) ? "The backup worker is unavailable on this host" : error.message,
     ), { status: ["ENOENT", "ECONNREFUSED", "EACCES"].includes(error.code) ? 503 : 502 })));

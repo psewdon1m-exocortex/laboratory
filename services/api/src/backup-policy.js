@@ -31,7 +31,7 @@ export function createBackupPolicy({ client, configured, readPending, writePendi
       if (pending) return validateBackupIntent(pending.intent);
       if (!configured()) return null;
       const policy = await client.policy();
-      if (policy.schema !== "exocortex.backup.policy.v1") throw fail("Backup policy cannot be verified; upgrade Neptune and Saturn");
+      if (policy.schema !== "exocortex.backup.policy.v1") throw fail("Backup policy cannot be verified; upgrade Servitor and Saturn");
       return validateBackupIntent({ schema: "exocortex.backup.intent.v1", archive: policy.archive, mirror: policy.mirror, sourceRevision: policy.revision });
     },
     async read() {

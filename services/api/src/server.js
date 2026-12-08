@@ -541,7 +541,7 @@ export async function createLaboratoryApp(overrides = {}) {
     { title: "Security", body: "Sign in with the Access Key. Rotation revokes other sessions. Kernel tokens are write-only and validated before replacement." },
     { title: "Recovery", body: "ZIP archives include content, settings, revisions, queues, the Access Key verifier and non-secret Wyvern binding choices. Restore replaces application state and signs out all sessions. Target machine enrollment remains in place. Restored Wyvern choices await matching bindings or explicit selection in Settings; restore never changes the shared gateway." },
     { title: "Connections", body: "Kernel resolves current service origins. Wyvern holds provider credentials and executes requests through the selected Adapter. Connect the backup worker with a setup code from Saturn. Configure automatic backups in Laboratory Settings; Saturn stores the schedule." },
-    { title: "Updates", body: "Updater checks scoped signed releases, makes a recovery archive and verifies health after replacement. Monitor the job until it reaches a terminal state." },
+    { title: "Updates", body: "Servitor checks scoped signed releases, makes a recovery archive and verifies health after replacement. Monitor the job until it reaches a terminal state." },
     { title: "Part 12: deployment checks", body: "Check core readiness, enrollment, last seen and last successful backup separately. Unknown or stale does not mean zero. After a change verify public DNS/TLS, authenticated integrations and a downloaded-backup restore. Keep the job ID and redacted logs when investigating a failure; never include access keys or tokens." }
   ] }));
 
@@ -709,7 +709,7 @@ export async function createLaboratoryApp(overrides = {}) {
   app.get("/api/neptune/policy", auth.requireAdmin, async (_req, res) => res.json(await backupPolicy.read()));
   app.put("/api/neptune/policy", auth.requireMutation, async (req, res) => res.json(await backupPolicy.mutate(req.body)));
   app.get("/api/neptune/policy/runs", auth.requireAdmin, async (_req, res) => res.json(await backupPolicy.runs()));
-  app.post("/api/neptune/policy/runs", auth.requireMutation, (_req, res) => res.status(403).json({ error: "Manual Neptune runs are unavailable; configure the automatic schedule in Settings" }));
+  app.post("/api/neptune/policy/runs", auth.requireMutation, (_req, res) => res.status(403).json({ error: "Manual backup runs are unavailable; configure the automatic schedule in Settings" }));
 
   app.post("/api/internal/neptune/backup", async (req, res, next) => {
     try {

@@ -719,7 +719,7 @@ function waitForPoll() {
 }
 
 async function waitJob(started, output) {
-  if (!started.id) throw new Error("Updater omitted the operation id");
+  if (!started.id) throw new Error("Servitor omitted the operation ID");
   let restartWindowFailures = 0;
   for (let attempt = 0; attempt < 300; attempt++) {
     let job;

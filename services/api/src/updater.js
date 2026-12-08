@@ -22,18 +22,18 @@ export class UpdaterClient {
         let size = 0;
         response.on("data", (chunk) => {
           size += chunk.length;
-          if (size > 4 * 1024 * 1024) request.destroy(new Error("Updater response is too large"));
+          if (size > 4 * 1024 * 1024) request.destroy(new Error("Servitor response is too large"));
           else chunks.push(chunk);
         });
         response.on("end", () => {
           let value = {};
           try { value = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}"); } catch {}
           if (response.statusCode < 200 || response.statusCode >= 300) {
-            reject(new Error(value.error || `Updater returned HTTP ${response.statusCode}`));
+            reject(new Error(value.error || `Servitor returned HTTP ${response.statusCode}`));
           } else resolve(value);
         });
       });
-      request.on("timeout", () => request.destroy(new Error("Updater request timed out")));
+      request.on("timeout", () => request.destroy(new Error("Servitor request timed out")));
       request.on("error", reject);
       if (payload) request.write(payload);
       request.end();
