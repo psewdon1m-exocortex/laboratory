@@ -68,9 +68,9 @@ copy_release_files() {
     install -m 0644 "$script_dir/updater/systemd/updater.service" "$target/updater/systemd/updater.service"
     install -d -m 0755 "$target/updater/release-trust"
     for scope in updater neptune gryphon wyvern; do install -m 0644 "$script_dir/updater/release-trust/$scope.pem" "$target/updater/release-trust/$scope.pem"; done
-	[ -d "$script_dir/helpers/neptune" ] || fail "release bundle is missing Neptune"
-	install -d -m 0755 "$target/helpers"
-	cp -R "$script_dir/helpers/neptune" "$target/helpers/"
+    [ -d "$script_dir/helpers/servitor-backup" ] || fail "release bundle is missing the signed Servitor backup payload"
+    install -d -m 0755 "$target/helpers"
+    cp -R "$script_dir/helpers/servitor-backup" "$target/helpers/"
   fi
 }
 
@@ -142,11 +142,11 @@ install_release() {
   validate_install
   "$target/updater/install.sh" "$service_id" "$env_file" "$target/updater/updater-linux-amd64"
   if [ -f /etc/exocortex/updater-kernel.token ] && [ -n "$(get_env KERNEL_URL)" ]; then
-    updater host configure-kernel --url "$(get_env KERNEL_URL)" --token-file /etc/exocortex/updater-kernel.token
+    servitor host configure-kernel --url "$(get_env KERNEL_URL)" --token-file /etc/exocortex/updater-kernel.token
   fi
-  updater neptune install --bundle "$target/helpers/neptune"
-  updater wyvern capabilities >/dev/null || fail "Updater with Wyvern v1 is required"
-  updater wyvern bootstrap --head laboratory --manifest "$target/wyvern/wyvern-release.json"
+  servitor backup install --payload "$target/helpers/servitor-backup"
+  servitor wyvern capabilities >/dev/null || fail "Servitor with Wyvern v1 is required"
+  servitor wyvern bootstrap --head laboratory --manifest "$target/wyvern/wyvern-release.json"
   socket_dir=$(get_env UPDATER_SOCKET_DIR); socket_dir=${socket_dir:-/run/exocortex}
   socket_attempt=0
   while [ ! -S "$socket_dir/updater.sock" ] && [ "$socket_attempt" -lt 10 ]; do
@@ -190,13 +190,13 @@ install_release() {
 }
 
 enable_backup() {
-  command -v updater >/dev/null 2>&1 || fail "Updater is not installed; run laboratory-install first"
+  command -v servitor >/dev/null 2>&1 || fail "Servitor is not installed. Run laboratory-install first."
   prepare_neptune_mounts
-  updater neptune install --head laboratory
+  servitor backup install --payload "$target/helpers/servitor-backup"
   enrollment_code=${NEPTUNE_ENROLLMENT_CODE:-}
   if [ -z "$enrollment_code" ]; then printf 'Saturn one-time setup code: ' >&2; stty -echo; trap 'stty echo' EXIT HUP INT TERM; IFS= read -r enrollment_code; stty echo; trap - EXIT HUP INT TERM; printf '\n' >&2; fi
   port=$(get_env LABORATORY_LISTEN_PORT); port=${port:-18380}
-  printf '%s\n' "$enrollment_code" | updater neptune enroll --head laboratory --project laboratory --export-url "http://127.0.0.1:$port/api/internal/neptune/backup"
+  printf '%s\n' "$enrollment_code" | servitor backup enroll --head laboratory --project laboratory --export-url "http://127.0.0.1:$port/api/internal/neptune/backup"
   unset enrollment_code
   printf '%s\n' "Laboratory automatic backup is connected. Manage its schedule in Saturn Synchronization."
 }

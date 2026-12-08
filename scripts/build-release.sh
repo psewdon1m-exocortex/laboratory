@@ -17,11 +17,11 @@ pinned_updater_version="$(tr -d '[:space:]' < "$root/.release/servitor.version")
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || exit 2
 [[ "$image_digest" =~ ^sha256:[a-f0-9]{64}$ ]] || exit 3
 [[ "$updater_version" == "$pinned_updater_version" ]] || {
-  echo "Updater bundle version $updater_version does not match pin $pinned_updater_version" >&2
+  echo "Servitor bundle version $updater_version does not match pin $pinned_updater_version" >&2
   exit 4
 }
 [[ -f "$updater_dir/install.sh" && -f "$updater_dir/updater-linux-amd64" && -f "$updater_dir/systemd/updater.service" ]] || {
-  echo "Verified Updater install bundle is incomplete" >&2
+  echo "Verified Servitor install bundle is incomplete" >&2
   exit 5
 }
 
@@ -38,10 +38,11 @@ cp "$root/compose.production.yaml" "$root/compose.updater.yaml" \
   "$root/.env.example" "$root/README.md" "$root/DEPLOYMENT.md" "$root/nginx.server.example.conf" "$root/install.sh" "$stage/"
 cp -R "$updater_dir" "$stage/updater"
 helper_root="${HOST_HELPER_BUNDLE_DIR:-$root/.release-inputs/helpers}"
-test -f "$helper_root/neptune/neptune-linux-release-linux-x64.json.sig.json"
-test -f "$helper_root/neptune/neptune-linux-$(tr -d '[:space:]' < "$root/.release/neptune.version")-linux-x64.tar.gz"
-mkdir -p "$stage/helpers"
-cp -R "$helper_root/neptune" "$stage/helpers/"
+mkdir -p "$stage/helpers/servitor-backup"
+for member in "servitor-$updater_version-linux-amd64.tar.gz" servitor-release-linux-amd64.json servitor-release-linux-amd64.json.sig.json; do
+  test -f "$helper_root/servitor-backup/$member"
+  cp "$helper_root/servitor-backup/$member" "$stage/helpers/servitor-backup/"
+done
 find "$stage/updater" -type f -name '*.sh' -exec chmod 0755 {} +
 chmod 0755 "$stage/install.sh" "$stage/updater/updater-linux-amd64"
 "$stage/updater/updater-linux-amd64" wyvern capabilities >/dev/null

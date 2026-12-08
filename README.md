@@ -33,7 +33,7 @@ failed, unknown or unsupported `N/A` evidence blocks publication. The workflow e
 ## Backup status
 
 Laboratory logical backup and restore follow
-[Part 03](https://github.com/psewdon1m-exocortex/general/blob/main/PART_03_BACKUP_AND_RECOVERY.md). The operator authorized the additive Laboratory + Neptune profile on 2026-09-14. Its own deployment profile validates the bindings without changing Kernel's six-service seed. Initialize Neptune from `/private` with a Saturn setup code. Laboratory Settings owns its automatic backup switch and hourly interval; Saturn → Synchronization manages enrollment, quotas and observation. The service has no manual remote-run action. Neptune release operations use `sudo servitor tui`.
+[Part 03](https://github.com/psewdon1m-exocortex/general/blob/main/PART_03_BACKUP_AND_RECOVERY.md). The Laboratory deployment profile validates its bindings without changing Kernel's six-service seed. For a new connection, configure Servitor Backup from `/private` with a Saturn setup code. Laboratory Settings owns the automatic backup switch and hourly interval. Saturn → Synchronization manages enrollment, quotas and observation. Manage the worker through `sudo servitor tui`.
 
 Laboratory is the English-only publication module of Exocortex. It keeps the
 photographic, grain-driven visual language of `simple_site` while providing:
@@ -388,7 +388,7 @@ editor, delete an article, and request a full GitHub sync. With a configured
 GitHub token, administrator deletion removes the repository archive first. If
 writeback is unavailable, the admin reports that the deletion was local only.
 
-## Kernel Registry, GitHub and Updater
+## Kernel Registry, GitHub and Servitor
 
 Laboratory reads these Register keys as `volt://` references, retains only the
 verified reference snapshot, and batch-resolves the required values through
@@ -416,7 +416,8 @@ Push deliveries are validated against both the registered repository and
 the complete source tree at the exact pushed commit SHA; a process restart
 returns interrupted work to `pending` instead of losing the accepted webhook.
 
-The production release bundles the pinned, checksum-verified Updater installer.
+The production release bundles the pinned, checksum-verified Servitor
+installer and the signed backup payload from the same release.
 Laboratory release CI keeps the private
 release-signing key only in GitHub
 Secrets, derives its public counterpart and embeds only the public key in the
@@ -427,9 +428,10 @@ own mode-`0600` `.env`. An existing mismatching key fails closed; no `scp`,
 manual release-key fingerprint or separately downloaded public key is used.
 Bootstrap generates `LABORATORY_SESSION_SECRET`, `UPDATER_CONTROL_TOKEN` and
 socket group IDs without rotating existing values. A local
-Kernel URL and head-scoped service token are entered into Laboratory's own .env by the operator. No neighboring environment file is read. The installer then installs or safely upgrades Updater and
+The operator enters the Kernel URL and head-scoped service token in
+Laboratory's own `.env`. The installer safely upgrades Servitor and
 registers the head as `laboratory`. Before replacement the module creates its
-own v3 backup; Updater can restore it through the token-protected internal
+own v3 backup. Servitor can restore it through the token-protected internal
 restore endpoint.
 Published releases use `laboratory-vX.Y.Z` tags and a
 `laboratory-release.json` manifest.

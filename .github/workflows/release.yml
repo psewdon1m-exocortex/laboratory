@@ -61,7 +61,7 @@ jobs:
         run: |
           git fetch --no-tags origin main
           test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-      - name: Download and verify pinned Updater
+      - name: Verify the pinned Servitor installer and signed backup payload
         env:
           GH_TOKEN: ${{ secrets.RELEASE_READ_TOKEN || secrets.GITHUB_TOKEN }}
         shell: bash
@@ -82,7 +82,7 @@ jobs:
           printf '%s  %s\n' "$(tr -d '[:space:]' < .release/servitor.sha256)" "updater-${updater_version}-install.tar.gz" > .release-inputs/updater-pinned.sha256
           (cd .release-inputs && sha256sum -c updater-pinned.sha256)
           tar -xzf ".release-inputs/updater-${updater_version}-install.tar.gz" -C .release-inputs
-          bash scripts/fetch-host-helpers.sh neptune
+          bash scripts/fetch-host-helpers.sh
           wyvern_version="$(tr -d '[:space:]' < .release/wyvern.version)"
           mkdir -p .release-inputs/wyvern
           gh release download "wyvern-v${wyvern_version}" --repo psewdon1m-exocortex/wyvern --dir .release-inputs/wyvern --pattern wyvern-release.json --pattern wyvern-release.json.sig.json
