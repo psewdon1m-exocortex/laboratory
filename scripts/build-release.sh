@@ -29,7 +29,7 @@ mkdir -p "$output"
 public_key="${RELEASE_PUBLIC_KEY_FILE:-$output/laboratory.pem}"
 [[ -f "$public_key" ]] || { echo 'Export the release public key before building' >&2; exit 6; }
 for scope in updater neptune gryphon wyvern; do
-  [[ -f "$updater_dir/release-trust/$scope.pem" ]] || { echo "Missing signed Updater trust scope $scope" >&2; exit 6; }
+  [[ -f "$updater_dir/release-trust/$scope.pem" ]] || { echo "Missing signed Servitor trust scope $scope" >&2; exit 6; }
 done
 [[ "$version" == "$(node -p "require('./services/api/package.json').version")" ]] || { echo 'Source/release version mismatch' >&2; exit 6; }
 stage="$(mktemp -d)"
